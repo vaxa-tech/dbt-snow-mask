@@ -30,8 +30,10 @@
             {% endif %}
         {% endif %}
 
-        {# Use the generate_schema_name macro to ensure we create/use the correct schema name #}
-        {% set masking_policy_schema = generate_schema_name(masking_policy_schema) %}
+        {# Use the generate_schema_name macro if requested #}
+        {%- if var('use_generate_schema_name_for_masking_policy_schemas', 'False')|upper in ['TRUE','YES'] -%}
+            {% set masking_policy_schema = generate_schema_name(masking_policy_schema) %}
+        {%- endif -%}
 
         {% set current_policy_name          = masking_policy[2] | string  %}
         {% set conditionally_masked_column  = masking_policy[3] %}

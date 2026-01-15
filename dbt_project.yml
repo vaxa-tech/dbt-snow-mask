@@ -15,3 +15,4 @@ vars:
   create_masking_policy_schema: "True"
   common_masking_policy_db: 
   common_masking_policy_schema: 
+  use_generate_schema_name_for_masking_policy_schemas: "False"
