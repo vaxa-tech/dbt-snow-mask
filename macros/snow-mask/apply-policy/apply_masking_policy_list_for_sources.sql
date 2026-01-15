@@ -40,6 +40,12 @@
             {% endif %}
         {% endif %}
 
+        
+        {# Use the generate_schema_name macro if requested #}
+        {%- if var('use_generate_schema_name_for_masking_policy_schemas', 'False')|upper in ['TRUE','YES'] -%}
+            {% set masking_policy_schema = generate_schema_name(masking_policy_schema) %}
+        {%- endif -%}
+
         {% set masking_policy_list_sql %}
             show masking policies in {{masking_policy_db}}.{{masking_policy_schema}};
             select $3||'.'||$4||'.'||$2 as masking_policy from table(result_scan(last_query_id()));

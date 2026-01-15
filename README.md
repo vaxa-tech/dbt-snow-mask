@@ -82,6 +82,20 @@ vars:
 
 > ✅ If both `use_common_masking_policy_db` and `use_common_masking_policy_schema_only` are set to True, then `use_common_masking_policy_db` will supercede `use_common_masking_policy_schema_only`.
 
+**Use a custom generate_schema_name macro for masking policy schemas**
+To use a custom `generate_schema_name` macro for masking policy schemas, set the following parameter:
+* `use_generate_schema_name_for_masking_policy_schemas` (optional): Flag to enable the usage of `generate_schema_name` macro for masking policy schemas. Valid values are “True” OR "False"
+**Example** : var block in dbt_project.yml to enable using generate_schema_name macro for masking policy schemas
+
+```yaml
+vars:
+  use_generate_schema_name_for_masking_policy_schemas: "True"
+  use_common_masking_policy_schema_only: "True"
+  common_masking_policy_schema: "GOVERNANCE"
+```
+
+For example, if your `generate_schema_name` prepends `DBT_` to the schema name, then the masking policies will be created in schema `DBT_GOVERNANCE` when `use_generate_schema_name_for_masking_policy_schemas` is set to `True`.
+
 **Allow Custom Materializations**
 
 To enable dbt_snow_mask to apply masking policies to models generated from custom materializations in dbt, configure the following parameter:
